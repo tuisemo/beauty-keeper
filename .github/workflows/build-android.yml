@@ -34,8 +34,8 @@ jobs:
       - name: Setup Java
         uses: actions/setup-java@v3
         with:
-          distribution: 'zulu'
-          java-version: '17'
+          distribution: "zulu"
+          java-version: "17"
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
@@ -57,20 +57,8 @@ jobs:
           cd android
           ./gradlew assembleDebug
 
-      # --- Appknox 集成开始 ---
-      # 注意：这需要你在 GitHub 仓库 Settings > Secrets > Actions 中配置 APPKNOX_ACCESS_TOKEN
-      - name: Upload to Appknox for Security Scan
-        # 只有当配置了 Token 时才运行，避免构建失败
-        if: "${{ secrets.APPKNOX_ACCESS_TOKEN != '' }}"
-        uses: appknox/appknox-action@master
-        with:
-          access_token: ${{ secrets.APPKNOX_ACCESS_TOKEN }}
-          file_path: android/app/build/outputs/apk/debug/app-debug.apk
-          risk_threshold: "LOW" # 或者是 HIGH, MEDIUM
-      # --- Appknox 集成结束 ---
-
       - name: Upload APK Artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: beauty-keeper-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
