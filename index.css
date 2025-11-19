@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Safe Area Variables for Notch/Home Indicator support */
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+}
+/* Utilities for safe area padding */
+.pt-safe { padding-top: var(--sat); }
+.pb-safe { padding-bottom: var(--sab); }
+
+/* Smooth scrolling and tap highlight removal for mobile */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+body {
+  overscroll-behavior-y: none; /* Prevent pull-to-refresh on mobile app wrapper */
+}

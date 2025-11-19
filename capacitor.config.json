@@ -1,0 +1,9 @@
+{
+  "appId": "com.beautykeeper.app",
+  "appName": "BeautyKeeper",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

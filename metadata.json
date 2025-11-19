@@ -1,0 +1,7 @@
+{
+  "name": "美妆保鲜柜",
+  "description": "一款本地优先的美妆保鲜管理工具。",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
